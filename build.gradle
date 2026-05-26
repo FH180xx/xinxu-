@@ -1,0 +1,99 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+	id 'maven-publish'
+	id 'application'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+}
+
+loom {
+    mods {
+        "xingxucn" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:1.21.11+build.1:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+}
+
+processResources {
+	inputs.property "version", project.version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": inputs.properties.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+	inputs.property "archivesName", project.base.archivesName
+
+	from("LICENSE") {
+		rename { "${it}_${inputs.properties.archivesName}" }
+	}
+}
+
+tasks.withType(Jar) {
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			artifactId = project.archives_base_name
+			from components.java
+		}
+	}
+
+	repositories {
+	}
+}
+
+// 自动把 jar 复制到项目根目录和指定MOD文件夹
+tasks.register('installMod') {
+    dependsOn 'remapJar'
+    doLast {
+        // 使用 remapped jar（混淆后的 jar），而不是 devlibs 中的开发 jar
+        def remappedJarFile = file("${buildDir}/libs/${project.archives_base_name}-${project.mod_version}.jar")
+        if (remappedJarFile.exists()) {
+            // 复制到用户指定的MOD文件夹
+            def modFolder = file("D:/PCL 正式版 2.12.3/.minecraft/versions/1.21.11-F/mods")
+            if (modFolder.exists()) {
+                copy {
+                    from remappedJarFile
+                    into modFolder
+                }
+                println "✅ Remapped Jar 已复制到MOD文件夹: ${modFolder}/${project.archives_base_name}-${project.mod_version}.jar"
+            } else {
+                println "⚠️ MOD文件夹不存在,跳过复制: ${modFolder}"
+            }
+        } else {
+            println "⚠️ Remapped jar 不存在: ${remappedJarFile}"
+        }
+    }
+}

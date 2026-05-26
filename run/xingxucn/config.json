@@ -1,0 +1,16 @@
+{
+  "modules": {
+    "自动疾跑": {
+      "enabled": true,
+      "keyCode": -1,
+      "keyName": "None",
+      "settings": {}
+    },
+    "飞行": {
+      "enabled": true,
+      "keyCode": -1,
+      "keyName": "None",
+      "settings": {}
+    }
+  }
+}

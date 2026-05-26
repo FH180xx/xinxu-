@@ -1,0 +1,236 @@
+# Aurora Client - 说明文档
+
+## 项目概述
+
+Aurora Client 是一款基于 Minecraft Fabric 模组加载器的模块化客户端模组，完全由人工智能（AI）辅助编写和构建。
+
+## 技术栈
+
+- **游戏版本**: Minecraft 1.21+ (Fabric)
+- **模组加载器**: Fabric Loom 1.14.10
+- **构建工具**: Gradle 9.2.1
+- **Java 版本**: Java 21
+- **主要依赖**:
+  - Fabric API
+  - Minecraft Server (1.21.4)
+  - Malilib (配置管理)
+
+## 项目结构
+
+```
+aurora/
+├── src/main/
+│   ├── java/com/xingxucn/client/
+│   │   ├── modules/                    # 功能模块
+│   │   │   ├── GameModule.java        # 模块基类
+│   │   │   ├── ModuleManager.java     # 模块管理器
+│   │   │   ├── ModuleScanner.java     # 模块扫描器
+│   │   │   ├── combat/               # 战斗类模块
+│   │   │   │   └── TeleportLoop.java # 循环传送
+│   │   │   ├── render/               # 渲染类模块
+│   │   │   │   └── PlayerHUDModule.java
+│   │   │   └── world/
+│   │   │       ├── combat/
+│   │   │       │   └── killaura/     # 杀戮光环
+│   │   │       │       └── KillAura.java
+│   │   │       └── movement/         # 移动类模块
+│   │   │           ├── AutoBridge.java
+│   │   │           ├── flight/        # 飞行
+│   │   │           ├── speed/         # 速度
+│   │   │           └── sprint/        # 疾跑
+│   │   │
+│   │   ├── gui/                      # GUI界面
+│   │   │   ├── component/            # 组件
+│   │   │   │   ├── Button.java
+│   │   │   │   ├── CheckboxGroup.java
+│   │   │   │   ├── ColorPicker.java
+│   │   │   │   ├── Dropdown.java
+│   │   │   │   ├── KeyBindPopup.java # 按键绑定弹窗
+│   │   │   │   ├── KeyBindRow.java
+│   │   │   │   ├── Slider.java
+│   │   │   │   ├── SliderRow.java    # 滑条设置
+│   │   │   │   ├── TabBar.java
+│   │   │   │   ├── ToggleRow.java
+│   │   │   │   └── ToggleSwitch.java
+│   │   │   ├── framework/            # 框架
+│   │   │   │   ├── Component.java
+│   │   │   │   ├── Panel.java
+│   │   │   │   └── PanelScreen.java
+│   │   │   ├── panel/               # 面板
+│   │   │   │   ├── CategorySidebarPanel.java
+│   │   │   │   ├── ModuleListPanel.java
+│   │   │   │   ├── SettingsPanel.java
+│   │   │   │   └── TopBar.java      # 顶栏（含主题切换）
+│   │   │   ├── popup/               # 弹窗
+│   │   │   ├── render/             # 渲染工具
+│   │   │   ├── state/              # 状态管理
+│   │   │   └── theme/             # 主题系统
+│   │   │       ├── EpsilonTheme.java
+│   │   │       └── ThemeManager.java
+│   │   │
+│   │   ├── hud/                    # HUD显示
+│   │   │   ├── ModuleHUD.java
+│   │   │   ├── PlayerHUD.java
+│   │   │   └── TargetHUD.java
+│   │   │
+│   │   ├── config/                 # 配置管理
+│   │   │   └── ConfigManager.java
+│   │   │
+│   │   ├── mixin/                  # Mixin注入
+│   │   │   └── [Mixin classes]
+│   │   │
+│   │   └── XingXuCNClient.java     # 客户端入口
+│   │
+│   └── resources/
+│       ├── xingxucn.client.mixins.json
+│       └── assets/
+│
+├── build.gradle                     # Gradle构建配置
+├── settings.gradle
+└── gradle.properties
+```
+
+## 功能模块
+
+### 战斗类 (Combat)
+| 模块 | 描述 | 设置项 |
+|------|------|--------|
+| 杀戮光环 (KillAura) | 自动攻击周围实体 | 最小范围、最大范围、攻击速度、攻击模式 |
+| 循环传送 (TeleportLoop) | 循环传送功能 | 传送延迟、距离等 |
+
+### 移动类 (Movement)
+| 模块 | 描述 |
+|------|------|
+| 飞行 (Flight) | 飞行功能 |
+| 速度 (Speed) | 行走加速 |
+| 疾跑 (Sprint) | 自动疾跑 |
+| 自动搭桥 (AutoBridge) | 自动搭建桥梁 |
+
+### 渲染类 (Render)
+| 模块 | 描述 |
+|------|------|
+| 玩家HUD (PlayerHUDModule) | 玩家状态显示 |
+
+## 界面配色主题
+
+本产品支持多套界面配色方案，通过主题管理器（ThemeManager）实现实时切换：
+
+| 主题名称 | 配色风格 |
+|----------|----------|
+| 白绿配色 | 白色主调，绿色强调 |
+| 白蓝配色 | 白色主调，蓝色强调 |
+| 暗色主题 | 深色背景，适合夜间使用 |
+
+### 主题切换
+1. 点击界面顶栏右侧的主题按钮
+2. 在展开的菜单中选择目标主题
+3. 主题将实时应用到整个GUI界面
+
+## 配置存储
+
+配置文件存储于游戏配置目录：
+```
+config/aurora/
+├── modules.json    # 模块配置（启用状态、按键绑定）
+└── theme.json      # 主题偏好
+```
+
+## 构建说明
+
+### 环境要求
+- JDK 21 或更高版本
+- Gradle 9.x
+- Git (可选)
+
+### 构建步骤
+
+1. **克隆/下载项目**
+   ```bash
+   cd "项目目录"
+   ```
+
+2. **运行Gradle构建**
+   ```bash
+   # Windows
+   .\gradlew build --no-daemon
+
+   # Linux/macOS
+   ./gradlew build --no-daemon
+   ```
+
+3. **等待构建完成**
+   - 首次构建需要下载依赖，可能需要较长时间
+   - 构建成功后，输出文件位于 `build/distributions/`
+
+4. **获取输出文件**
+   ```
+   build/distributions/
+   ├── aurora-1.0.0.tar
+   └── aurora-1.0.0.zip
+   ```
+
+5. **安装模组**
+   - 解压输出文件
+   - 将 JAR 文件放入 Minecraft 的 `mods` 文件夹
+   - 确保已安装 Fabric 加载器和 Fabric API
+
+### 常见构建问题
+
+| 问题 | 解决方案 |
+|------|----------|
+| 编译错误 - 找不到类 | 检查 Java 版本是否为 21 |
+| 依赖下载失败 | 检查网络连接，或配置 Maven 镜像 |
+| Gradle 内存不足 | 修改 `gradle.properties` 增加堆内存 |
+
+## 免责声明
+
+### 1. 软件性质
+Aurora Client 是一款实验性软件，仅供学习和研究使用。本软件不提供任何明示或暗示的保证。
+
+### 2. 游戏公平性
+- 本软件被设计用于单人游戏或受控环境
+- 在多人服务器上使用本软件可能违反服务器规则
+- 使用本软件的风险完全由用户自行承担
+
+### 3. 账户安全
+- 本软件不会收集、传输或存储用户的账户信息
+- 但使用任何第三方软件都存在潜在风险
+- 我们强烈建议不要在主要账户上使用未经信任的软件
+
+### 4. 损害赔偿
+- 作者不对因使用或无法使用本软件而造成的任何直接、间接、偶然、特殊、惩罚性或后果性损害负责
+- 这包括但不限于：账户封禁、数据丢失、商业损失
+
+### 5. 权利保留
+- 作者保留随时修改、暂停或终止本软件的权利
+- 本软件可能在不做事先通知的情况下进行更新
+
+### 6. 知识产权
+- Minecraft 是 Mojang Studios 的注册商标
+- Fabric 是 Fabric Technologies 的注册商标
+- 本软件不与 Mojang 或 Fabric 有关联
+
+### 7. 适用法律
+- 本免责声明受中华人民共和国法律管辖
+- 如发生争议，双方应友好协商解决
+
+## 致谢
+
+- **Mojang Studios** - Minecraft
+- **Fabric Developers** - Fabric 模组加载器
+- **Malilib Team** - 配置库
+
+## 版本历史
+
+### v1.0.0
+- 初始版本
+- 实现基础模块系统
+- GUI 界面框架
+- 主题切换功能
+- 杀戮光环模块
+- 移动类模块（飞行、速度、疾跑、自动搭桥）
+- 配置保存与加载
+
+---
+
+**最后更新**: 2026年5月26日

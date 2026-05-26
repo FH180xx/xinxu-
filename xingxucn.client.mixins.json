@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "package": "com.xingxucn.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "KeyboardMixin",
+    "XingXuCNClientMixin",
+    "PlayerDeathMixin",
+    "ClientPlayNetworkHandlerMixin",
+    "GameRendererMixin",
+    "WorldRendererMixin",
+    "InGameHudMixin",
+    "MinecraftClientMixin",
+    "MouseMixin",
+    "PacketInterceptorMixin",
+    "ScreenMixin",
+    "VelocityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "xingxucn.refmap.json",
+  "overwrites": {
+    "strictVersionChecking": false
+  }
+}

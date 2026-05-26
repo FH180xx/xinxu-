@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "xingxucn",
+  "version": "1.0.0",
+  "name": "xing xu cn",
+  "description": "xing xu cn - Minecraft Client",
+  "authors": [
+    "xing xu cn Studio"
+  ],
+  "contact": {
+    "homepage": "https://example.com",
+    "sources": "https://example.com"
+  },
+  "license": "MIT",
+  "icon": "assets/xingxucn/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "com.xingxucn.client.XingXuCN"
+    ],
+    "client": [
+      "com.xingxucn.client.XingXuCNClient"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "xingxucn.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

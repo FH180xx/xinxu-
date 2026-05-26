@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "package": "com.xingxucn.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "XingXuCNClientMixin",
+    "GameRendererMixin",
+    "WorldRendererMixin",
+    "InGameHudMixin",
+    "MinecraftClientMixin",
+    "MouseMixin",
+    "ScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "strictVersionChecking": false
+  }
+}
